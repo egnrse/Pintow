@@ -1,5 +1,5 @@
 ## simple meele enemy
-extends "res://Enemies/_EnemyClass.gd"
+extends EnemyBase
 
 @onready var player := get_node("/root/Game/Player")
 #@onready var game := get_node("/root/Game/")

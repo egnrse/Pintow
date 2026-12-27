@@ -14,9 +14,46 @@ Player can use the Rotating obj to kill them.
 There is a gameOver and pause screen.
 
 ## TODO
-- sfx
-- more ui?
-- features?
+- enable/disable collisions in a level (for background loading)
+- create levels
+  - enemy types (ask ben about looks)
+  - enemy cluster spawning
+  - backgrounds
+  - music
+- smooth continuing between levels (get health back?)
+
+### Level design
+#### Level 1
+introduction until boss
+1. Intro wave (teach mechanics | story intro?)
+2. Combo wave (different enemy types)
+3.  wave ()
+4. Chill wave (less intense)
+5. Escalation wave (everything all together)
+6. Boss
+  - earn an ability from the boss?
+#### Level 2
+other faction
+1. 
+Escalation
+Boss2
+#### Level 3
+faction1 vs faction2 ?
+
+## Enemy Types
+- slow+dumb meele (add optional obstacle pathfinding?)
+- beefy+slow (bigger needs & more hits)
+- shooting (big ball that is destroyable by rotating)
+- interactive with rotating (shield/slow/block/bounce back)
+- boss (with abilities, maybe bossbar?)
+  - straigt laser
+  - bullets
+  - spawn smaller enemies
+- mini boss? (boss without bossbar)
+### deprecated
+- quick (has pathfinding around enemies/obstacles)
+- jumping (over obstacles/enemies (space frog))
+
 
 ## Ideas
 sth circles the player/mouse
@@ -26,6 +63,9 @@ sth circles the player/mouse
 - clear enemies
 
 ## Levels
+data:
+- name (+ safeName ?)
+- picture/icon?
 load:
 - Background
 - Collisions
@@ -44,6 +84,7 @@ signal:
 smooth going into next level:
 	load new levels behind current one
 how to propagate settings? (eg. animation)
+store level state somewhere (completed/high score)
 
 Game > Levels > currentLevel
 	- Background

@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://d1nivgnjk6b1l"]
+
+[ext_resource type="Texture2D" uid="uid://0apg8ui2wxku" path="res://Assets/BackgroundV1.jpg" id="1_lyb3w"]
+[ext_resource type="Script" uid="uid://q0ribk3sd5ye" path="res://Levels/testEnemies.gd" id="1_v4010"]
+[ext_resource type="Script" uid="uid://drwxditniej7x" path="res://Levels/_waveData.gd" id="2_ktk3j"]
+[ext_resource type="Texture2D" uid="uid://bvy6lagohvlet" path="res://Assets/Space Background_Coffee.png" id="2_v4010"]
+[ext_resource type="Script" uid="uid://co8ssvt5ywkq4" path="res://Levels/SpawnV1.gd" id="3_32jr0"]
+[ext_resource type="PackedScene" uid="uid://cq7qqhhdhxkvc" path="res://Parts/wave_spawning.tscn" id="4_32jr0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4010"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kewe2"]
+size = Vector2(39, 248)
+
+[sub_resource type="Curve2D" id="Curve2D_v4010"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1403.6473, -875.4093, 0, 0, 0, 0, 1419.0632, 796.1011, 0, 0, 0, 0, -1605.4316, 828.97156, 0, 0, 0, 0, -1534.0293, -894.1903, 0, 0, 0, 0, 1398.83, -881.6697)
+}
+point_count = 5
+
+[sub_resource type="Resource" id="Resource_cspji"]
+script = ExtResource("3_32jr0")
+type = "melee"
+time = 0
+amount = 4
+metadata/_custom_type_script = "uid://co8ssvt5ywkq4"
+
+[sub_resource type="Resource" id="Resource_n8o2e"]
+script = ExtResource("3_32jr0")
+type = "melee"
+time = 30
+amount = 2
+metadata/_custom_type_script = "uid://co8ssvt5ywkq4"
+
+[sub_resource type="Resource" id="Resource_32jr0"]
+script = ExtResource("3_32jr0")
+type = "melee"
+time = 30
+amount = 2
+metadata/_custom_type_script = "uid://co8ssvt5ywkq4"
+
+[sub_resource type="Resource" id="Resource_3duum"]
+script = ExtResource("2_ktk3j")
+spawns = Array[ExtResource("3_32jr0")]([SubResource("Resource_cspji"), SubResource("Resource_n8o2e"), SubResource("Resource_32jr0")])
+metadata/_custom_type_script = "uid://drwxditniej7x"
+
+[node name="TestEnemies" type="Node2D" unique_id=1843694537]
+texture_filter = 1
+script = ExtResource("1_v4010")
+
+[node name="WorldBorder" type="Node2D" parent="." unique_id=757562724]
+visible = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldBorder" unique_id=1581729042]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WorldBorder/StaticBody2D" unique_id=1351721845]
+position = Vector2(1392.1873, -69.38571)
+polygon = PackedVector2Array(-2599.1873, -809.61426, -2746.1873, 906.38574, 26.812744, 980.38574, -1.1872559, -848.61426, -2193.1873, -742.61426, -2380.1873, -391.6143, -572.18726, -392.6143, -571.18726, 531.38574, -2213.1873, 531.38574, -2210.1873, -768.61426)
+
+[node name="Background" type="Node2D" parent="." unique_id=664044126]
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=1136923022]
+custom_minimum_size = Vector2(1720, 1000)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -860.0
+offset_top = -500.0
+offset_right = 860.0
+offset_bottom = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.36112815, 0.36112815, 0.36112815, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=272490061]
+self_modulate = Color(0.38039216, 0.53333336, 1, 0.13725491)
+texture_filter = 2
+scale = Vector2(2.8, 2.8)
+texture = ExtResource("1_lyb3w")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background" unique_id=1693150837]
+modulate = Color(0.6156863, 0.78431374, 0.84705883, 1)
+self_modulate = Color(0.51652586, 0.51652557, 0.5165253, 0.78039217)
+texture = ExtResource("2_v4010")
+
+[node name="Collisions" type="Node2D" parent="." unique_id=1015439198]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Collisions" unique_id=1367419635]
+position = Vector2(-350, 300)
+collision_layer = 26
+collision_mask = 26
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collisions/StaticBody2D" unique_id=2127722679]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_v4010")
+
+[node name="TestRect" type="ColorRect" parent="Collisions/StaticBody2D" unique_id=1156926308]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.28627452, 0.28627452, 0.32156864, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Collisions" unique_id=683319559]
+position = Vector2(-350, 390)
+collision_layer = 26
+collision_mask = 26
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collisions/StaticBody2D2" unique_id=1148819346]
+position = Vector2(19.5, 124)
+shape = SubResource("RectangleShape2D_kewe2")
+
+[node name="TestRect" type="ColorRect" parent="Collisions/StaticBody2D2" unique_id=1969073909]
+offset_right = 39.0
+offset_bottom = 249.0
+color = Color(0.28627452, 0.28627452, 0.31764707, 1)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1859677310]
+unique_name_in_owner = true
+
+[node name="EnemyContainer" type="Node2D" parent="Enemies" unique_id=582364565]
+unique_name_in_owner = true
+
+[node name="SpawnLine" type="Path2D" parent="Enemies" unique_id=1687981252]
+position = Vector2(34.668205, 48.29368)
+scale = Vector2(0.7422728, 0.7909878)
+curve = SubResource("Curve2D_v4010")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Enemies/SpawnLine" unique_id=361087690]
+unique_name_in_owner = true
+position = Vector2(1403.6473, -875.4093)
+rotation = 1.5615739
+
+[node name="WaveSpawning" parent="." unique_id=1366784846 instance=ExtResource("4_32jr0")]
+spawnWaves = Array[ExtResource("2_ktk3j")]([SubResource("Resource_3duum")])
+
+[connection signal="waveSpawn" from="WaveSpawning" to="." method="spawn_enemy"]

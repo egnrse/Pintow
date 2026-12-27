@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://b36fmafqrxor6"]
 
-[ext_resource type="Script" uid="uid://ks0lg6t1daxa" path="res://Enemies/enemy_melee.gd" id="1_tmi4g"]
-[ext_resource type="PackedScene" uid="uid://nueuwd3wfkvd" path="res://Parts/health_bar.tscn" id="2_6vgja"]
+[ext_resource type="Script" uid="uid://ks0lg6t1daxa" path="res://Enemies/enemy_melee.gd" id="1_pn12h"]
+[ext_resource type="PackedScene" uid="uid://nueuwd3wfkvd" path="res://Parts/health_bar.tscn" id="2_i2wqt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_01lti"]
 size = Vector2(40, 40)
 
-[node name="Enemy_melee" type="CharacterBody2D" unique_id=705091302]
+[node name="Enemy_beefySlow" type="CharacterBody2D" unique_id=705091302 node_paths=PackedStringArray("animLook")]
 collision_layer = 16
 collision_mask = 16
 motion_mode = 1
 platform_on_leave = 2
-script = ExtResource("1_tmi4g")
-speed = 150
+script = ExtResource("1_pn12h")
+max_health = 7
+speed = 70
+animLook = NodePath("Look")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1083486353]
 shape = SubResource("RectangleShape2D_01lti")
@@ -26,7 +28,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 color = Color(0.27058825, 0, 0, 1)
 
-[node name="HealthBar" parent="." unique_id=568718901 node_paths=PackedStringArray("parent") instance=ExtResource("2_6vgja")]
+[node name="HealthBar" parent="." unique_id=568718901 node_paths=PackedStringArray("parent") instance=ExtResource("2_i2wqt")]
 parent = NodePath("..")
 barColor = Color(0.6666667, 0.11372549, 0.11764706, 0.74509805)
 autohideTime = 4.0

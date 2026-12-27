@@ -39,6 +39,7 @@ color = Color(0.36112815, 0.36112815, 0.36112815, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=392592038]
 self_modulate = Color(0.38039216, 0.53333336, 1, 0.13725491)
+texture_filter = 2
 scale = Vector2(2.8, 2.8)
 texture = ExtResource("1_7aake")
 
